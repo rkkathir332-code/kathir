@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kathir Hotel | Indian Foods Only</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description"
+    content="Order online from Kathir Hotel. Premium selection of traditional Indian foods, hot snacks, sweets, and fresh delicacies. Freshness tracked with live shelf-life updates.">
+  <meta name="keywords"
+    content="Kathir Hotel, Indian foods, Indian snacks, Indian sweets, samosa, gulab jamun, murukku, paneer tikka, fresh food, expiry dates">
+
+  <!-- FontAwesome Icon CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Vanilla CSS Style -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon">RK</div>
+      <div class="logo-text">Kathir Hotel</div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="cart-toggle" id="cart-toggle" aria-label="Open Shopping Basket">
+        <i class="fas fa-shopping-basket"></i>
+        <span>My Basket</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Branding Banner -->
+  <section class="hero-section">
+    <div class="hero-badge">
+      <i class="fas fa-utensils"></i> Indian Foods Only
+    </div>
+    <h1 class="hero-title">Kathir Hotel</h1>
+    <p class="hero-subtitle">Discover handcrafted savory snacks, delicious sweets, and authentic ready-to-eat hot treats
+      with transparent preparation logs and real-time shelf life calculations.</p>
+
+    <!-- Controls (Search, Sort & Filters) -->
+    <div class="controls-container">
+      <div class="search-sort-row">
+        <div class="search-wrapper">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="search-input" class="search-input"
+            placeholder="Search by snack name, ingredients, or keywords..." aria-label="Search snacks">
+        </div>
+
+        <select id="sort-select" class="sort-select" aria-label="Sort products">
+          <option value="default">Sort Options</option>
+          <option value="price-low-high">Price: Low to High</option>
+          <option value="price-high-low">Price: High to Low</option>
+          <option value="mfg-recent">Freshness: Recently Prepared</option>
+        </select>
+      </div>
+
+      <div class="categories-container" role="tablist">
+        <button class="category-btn active" role="tab" aria-selected="true">All Dishes</button>
+        <button class="category-btn" role="tab" aria-selected="false">Indian Snacks</button>
+        <button class="category-btn" role="tab" aria-selected="false">Tiffin &amp; Snacks</button>
+        <button class="category-btn" role="tab" aria-selected="false">Main Course</button>
+        <button class="category-btn" role="tab" aria-selected="false">Curries &amp; Gravies</button>
+        <button class="category-btn" role="tab" aria-selected="false">Seafood Specialties</button>
+        <button class="category-btn" role="tab" aria-selected="false">Tandoori &amp; Fry</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Product Display -->
+  <main class="products-section">
+    <div class="section-header">
+      <h2 class="section-title">Indian Foods &amp; Snacks</h2>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      <!-- Injected dynamically by script.js -->
+    </div>
+  </main>
+
+  <!-- Sliding Cart Drawer -->
+  <div class="sidebar-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <h3 class="cart-title"><i class="fas fa-shopping-basket"></i> Your Basket</h3>
+      <button class="btn-close-cart" id="btn-close-cart" aria-label="Close Shopping Cart">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Items list -->
+    <div class="cart-items-list" id="cart-items-list">
+      <!-- Injected dynamically by script.js -->
+    </div>
+
+    <!-- Cart Summary & Checkout -->
+    <div class="cart-footer-summary">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal-val">₹0</span>
+      </div>
+      <div class="summary-row">
+        <span>GST &amp; Handling (10%)</span>
+        <span id="cart-tax-val">₹0</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total Amount</span>
+        <span id="cart-total-val">₹0</span>
+      </div>
+      <button class="btn-checkout" id="btn-checkout">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Product Details Pop-Up Modal ("pop i want") -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-container" id="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="btn-close-modal" id="btn-close-modal" aria-label="Close details modal">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="modal-grid">
+        <!-- Graphic/Media side -->
+        <div class="modal-media" id="modal-media">
+          <!-- SVG Illustration injected by JS -->
+        </div>
+
+        <!-- Info Content side -->
+        <div class="modal-content">
+          <div class="modal-header-info">
+            <h2 class="modal-title" id="modal-title">Product Title</h2>
+            <p class="modal-desc" id="modal-desc">Detailed product description goes here. Highlighting spices and
+              culinary backstory.</p>
+          </div>
+
+          <!-- Shelf Life Calculator Bar -->
+          <div class="shelf-life-widget">
+            <div class="shelf-life-title">
+              <span>Guarantee of Freshness</span>
+              <span class="shelf-life-days" id="shelf-life-days">0 Days Left</span>
+            </div>
+
+            <div class="shelf-life-bar-wrapper">
+              <div class="shelf-life-bar" id="shelf-life-bar"></div>
+            </div>
+
+            <div class="shelf-life-status-text" id="shelf-life-status">
+              100% shelf life remaining
+            </div>
+
+            <div class="shelf-life-dates">
+              <div class="date-block">
+                <span class="date-block-label">Making Date</span>
+                <span class="date-block-val" id="modal-mfg">May 20, 2026</span>
+              </div>
+              <div class="date-block" style="text-align: right;">
+                <span class="date-block-label">Expiry Date</span>
+                <span class="date-block-val" id="modal-exp" style="color: var(--accent-chili);">Jun 20, 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ingredients & Storage Details -->
+          <div class="detail-grid">
+            <div class="detail-section">
+              <span class="detail-section-title">Ingredients</span>
+              <div class="detail-section-content" id="modal-ingredients">
+                Wheat flour, spices, water.
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <span class="detail-section-title">Storage Instructions</span>
+              <div class="detail-section-content" id="modal-storage">
+                Store in airtight container. Keep dry.
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer with Price & Actions -->
+          <div class="modal-footer">
+            <div class="modal-price">
+              <span class="modal-price-label">Price (Incl. taxes)</span>
+              <span class="modal-price-val" id="modal-price-val">₹120</span>
+            </div>
+            <button class="modal-action-btn" id="modal-action-btn">
+              <i class="fas fa-shopping-basket"></i> Add to Basket
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkout-modal-overlay">
+    <div class="modal-container" id="checkout-modal-container" role="dialog" aria-modal="true"
+      aria-labelledby="checkout-title" style="max-width: 500px;">
+      <button class="btn-close-modal" id="btn-close-checkout" aria-label="Close checkout modal">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="modal-content" style="padding: 2rem;">
+        <h2 class="modal-title" id="checkout-title" style="margin-bottom: 1.5rem; text-align: center;"><i
+            class="fas fa-check-circle" style="color: var(--accent-teal);"></i> Complete Your Order</h2>
+
+        <form id="checkout-form" class="checkout-form">
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="checkout-name" style="display: block; margin-bottom: 0.5rem; color: var(--text-light);">Full
+              Name</label>
+            <input type="text" id="checkout-name" required
+              style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-light);">
+          </div>
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="checkout-phone" style="display: block; margin-bottom: 0.5rem; color: var(--text-light);">Phone
+              Number</label>
+            <input type="tel" id="checkout-phone" required
+              style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-light);">
+          </div>
+          <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label for="checkout-address"
+              style="display: block; margin-bottom: 0.5rem; color: var(--text-light);">Delivery Address</label>
+            <textarea id="checkout-address" rows="3" required
+              style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-light); resize: none;"></textarea>
+          </div>
+
+          <div class="checkout-summary"
+            style="background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <span>Total Amount:</span>
+              <span id="checkout-final-total" style="font-weight: 700; color: var(--accent-saffron);">₹0</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-checkout" style="width: 100%;">Place Order Now</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="logo-container" style="justify-content: center; margin-bottom: 1.5rem;">
+      <div class="logo-icon">K</div>
+      <div class="logo-text">Kathir Hotel</div>
+    </div>
+
+    <div class="footer-links">
+      <a href="#" class="footer-link">About Us</a>
+      <a href="#" class="footer-link">Track Delivery</a>
+      <a href="#" class="footer-link">Quality Standards</a>
+      <a href="#" class="footer-link">Contact Support</a>
+    </div>
+
+    <div class="footer-socials">
+      <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.instagram.com/mr.kathir_cooking/" class="social-icon" aria-label="Instagram"><i
+          class="fab fa-instagram"></i></a>
+      <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    </div>
+
+    <div class="footer-copy">
+      <p>&copy; 2026 <span>Kathir Hotel</span>. All Rights Reserved. Indian Foods Only. Freshness &amp; Premium Taste
+        Delivered Daily.</p>
+    </div>
+  </footer>
+
+  <!-- Business Logic Script -->
+  <script src="script.js"></script>
+</body>
+
+</html>
